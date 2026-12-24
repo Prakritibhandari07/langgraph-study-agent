@@ -6,3 +6,23 @@ A study assistant that uses tools and remembers the conversation.
 
 Run: install requirements.txt, set GOOGLE_API_KEY and GEMINI_MODEL,
 then run python agent_step1.py
+
+## Example
+
+```
+You: What is recall?
+Agent: Recall is the share of actual positives that the model correctly finds.
+
+You: What is blockchain?
+Agent: The notes don't cover it.
+```
+
+It also remembers follow-up questions:
+
+```
+You: What is 23.5 times 18?
+Agent: 23.5 times 18 is 423.
+
+You: Now add 100 to that.
+Agent: 423 plus 100 is 523.
+```
