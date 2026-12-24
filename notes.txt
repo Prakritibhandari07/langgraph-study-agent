@@ -1,0 +1,5 @@
+Overfitting happens when a model learns the training data too closely and performs poorly on new data.
+
+Precision is the share of predicted positives that are actually positive.
+
+Recall is the share of actual positives that the model correctly finds.
