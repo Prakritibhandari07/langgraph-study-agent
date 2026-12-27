@@ -21,22 +21,22 @@ def add(a: float, b: float) -> float:
     """Add two numbers."""
     return a + b
 
+import chromadb
+
+path = os.path.join(os.path.dirname(__file__), "notes.txt")
+with open(path, encoding="utf-8") as f:
+    paragraphs = [p.strip() for p in f.read().split("\n\n") if p.strip()]
+
+collection = chromadb.Client().get_or_create_collection("notes")
+collection.upsert(documents=paragraphs,
+                  ids=[str(i) for i in range(len(paragraphs))])
+
+
 @tool
 def search_notes(query: str) -> str:
     """Search the student's study notes. Use this for study questions."""
-    path = os.path.join(os.path.dirname(__file__), "notes.txt")
-    with open(path, encoding="utf-8") as f:
-        paragraphs = [p.strip() for p in f.read().split("\n\n") if p.strip()]
-    words = {w.strip("?.,!").lower() for w in query.split() if len(w) > 3}
-    scored = [(sum(w in p.lower() for w in words), p) for p in paragraphs]
-    best = sorted([s for s in scored if s[0] > 0], reverse=True)[:2]
-    return "\n\n".join(p for _, p in best) or "Nothing found in the notes."
-
-
-tools = [multiply, add, search_notes]
-model = init_chat_model(os.environ["GEMINI_MODEL"], model_provider="google_genai",
-                        timeout=30, max_retries=2)
-model_with_tools = model.bind_tools(tools)
+    results = collection.query(query_texts=[query], n_results=2)
+    return "\n\n".join(results["documents"][0])
 
 
 def agent(state: MessagesState):
@@ -45,6 +45,10 @@ def agent(state: MessagesState):
                        "If nothing relevant is found, say the notes don't cover it.")
     return {"messages": [model_with_tools.invoke([rules] + state["messages"])]}
     
+tools = [multiply, add, search_notes]
+model = init_chat_model(os.environ["GEMINI_MODEL"], model_provider="google_genai",
+                        timeout=30, max_retries=2)
+model_with_tools = model.bind_tools(tools)
 
 builder = StateGraph(MessagesState)
 builder.add_node("agent", agent)

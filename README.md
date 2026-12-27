@@ -1,7 +1,7 @@
 # LangGraph Study Agent
 A study assistant that uses tools and remembers the conversation.
 - Calculator tools: add and multiply
-- Keyword search over notes.txt
+- Semantic search over notes.txt with ChromaDB
 - Says when the notes don't cover a study question
 
 Run: install requirements.txt, set GOOGLE_API_KEY and GEMINI_MODEL,
