@@ -23,7 +23,8 @@ def add(a: float, b: float) -> float:
 
 import chromadb
 
-path = os.path.join(os.path.dirname(__file__), "notes.txt")
+default_notes = os.path.join(os.path.dirname(__file__), "notes.txt")
+path = os.environ.get("NOTES_FILE") or default_notes
 with open(path, encoding="utf-8") as f:
     paragraphs = [p.strip() for p in f.read().split("\n\n") if p.strip()]
 
