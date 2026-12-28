@@ -41,8 +41,11 @@ def search_notes(query: str) -> str:
 
 def agent(state: MessagesState):
     # The model reads the conversation and either answers or asks for a tool.
-    rules = ("system", "For study questions, use search_notes and answer only from it. "
-                       "If nothing relevant is found, say the notes don't cover it.")
+    rules = ("system",
+             "You are a study assistant. For every question except arithmetic, "
+             "you must call search_notes first, even if you already know the answer. "
+             "Answer only with facts from the search results. If they don't answer "
+             "the question, say the notes don't cover it and add nothing else.")
     return {"messages": [model_with_tools.invoke([rules] + state["messages"])]}
     
 tools = [multiply, add, search_notes]
