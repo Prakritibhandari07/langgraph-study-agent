@@ -1,4 +1,5 @@
 # LangGraph Study Agent
+
 A study assistant that uses tools and remembers the conversation.
 - Calculator tools: add and multiply
 - Semantic search over notes.txt with ChromaDB
