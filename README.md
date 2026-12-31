@@ -32,3 +32,7 @@ Agent: 423 plus 100 is 523.
 The first run scored 9/10: one uncovered question was answered from general
 knowledge. After tightening the prompt, it scored 10/10. This is a small test,
 not proof of general accuracy.
+
+## Web app
+Upload a .txt notes file and ask questions about it:
+`python -m streamlit run app.py`
