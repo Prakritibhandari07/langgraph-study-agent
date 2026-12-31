@@ -8,6 +8,8 @@ A study assistant that uses tools and remembers the conversation.
 Run: install requirements.txt, set GOOGLE_API_KEY and GEMINI_MODEL,
 then run python agent_step1.py
 
+link: https://langgraph-study-agent-nxy4pckrgt9xjsjsx9uamk.streamlit.app/
+
 ## Example
 
 ```
